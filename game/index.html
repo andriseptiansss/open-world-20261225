@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Vale — an open world in one browser tab</title>
+<meta name="description" content="Cross a hand-drawn vale on foot, on horseback or by rowboat: seven quests, eleven landmarks, one dark beacon to light.">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #10181d;
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #wrap {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(1200px 700px at 50% 38%, #24363b 0%, #10181d 62%);
+  }
+  canvas {
+    display: block;
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: min(100vh, calc(100vw * 9 / 16));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    cursor: crosshair;
+    background: #79a85b;
+  }
+  #fallback {
+    position: fixed;
+    left: 16px;
+    bottom: 12px;
+    color: #cfe3d4;
+    font: 13px/1.4 system-ui, sans-serif;
+    opacity: 0.75;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Tidebound Vale game canvas"></canvas>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
